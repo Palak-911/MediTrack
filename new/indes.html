@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Expiry & Donation Tracker</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #ffeb3b;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        input, select {
+            width: 100%;
+        }
+
+        button {
+            background: #ffeb3b;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffc107;
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>💊 Medicine Expiry & Donation Tracker</header>
+
+    <main>
+        <!-- Add Medicine Section -->
+        <section>
+            <h2>Add Medicine</h2>
+            <input type="text" id="medicineName" placeholder="Medicine Name">
+            <input type="date" id="expiryDate">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <button onclick="addMedicine()">➕ Add Medicine</button>
+        </section>
+
+        <!-- Medicine List Section -->
+        <section>
+            <h2>Medicine List</h2>
+            <table id="medicineTable">
+                <tr>
+                    <th>Medicine</th>
+                    <th>Expiry Date</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Donation Section -->
+        <section>
+            <h2>Donate Medicine</h2>
+            <select id="donateSelect"></select>
+            <input type="number" id="donateQty" placeholder="Quantity to Donate">
+            <button onclick="donateMedicine()">❤️ Donate</button>
+        </section>
+    </main>
+
+    <script>
+        let medicines = [];
+
+        function addMedicine() {
+            let name = document.getElementById("medicineName").value;
+            let expiry = document.getElementById("expiryDate").value;
+            let qty = document.getElementById("quantity").value;
+
+            if (!name || !expiry || !qty) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let today = new Date();
+            let expDate = new Date(expiry);
+            let status = expDate < today ? "Expired ❌" : "Valid ✅";
+
+            medicines.push({ name, expiry, qty, status });
+            updateTable();
+            updateDropdown();
+        }
+
+        function updateTable() {
+            let table = document.getElementById("medicineTable");
+            table.innerHTML = `
+                <tr>
+                    <th>Medicine</th>
+                    <th>Expiry Date</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                </tr>
+            `;
+            medicines.forEach(med => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${med.name}</td>
+                        <td>${med.expiry}</td>
+                        <td>${med.qty}</td>
+                        <td>${med.status}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function updateDropdown() {
+            let dropdown = document.getElementById("donateSelect");
+            dropdown.innerHTML = "";
+            medicines.forEach((med, index) => {
+                dropdown.innerHTML += `<option value="${index}">${med.name}</option>`;
+            });
+        }
+
+        function donateMedicine() {
+            let index = document.getElementById("donateSelect").value;
+            let qty = document.getElementById("donateQty").value;
+
+            if (!qty || qty <= 0) {
+                alert("Enter valid quantity!");
+                return;
+            }
+
+            if (qty > medicines[index].qty) {
+                alert("Not enough quantity to donate!");
+                return;
+            }
+
+            medicines[index].qty -= qty;
+            alert(`Thank you for donating ${qty} of ${medicines[index].name} ❤️`);
+            updateTable();
+        }
+    </script>
+
+</body>
+</html>

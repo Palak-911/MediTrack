@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Travel Blog</title>
+  <link rel="icon" href="https://www.flaticon.com/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: #2d2d2d;
+      color: white;
+      text-align: center;
+      padding: 1em;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+    }
+    .intro {
+      text-align: center;
+      padding: 20px;
+    }
+    .intro img {
+      border-radius: 10px;
+    }
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 80%;
+      background-color: white;
+    }
+    table, th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+    }
+    .destination-imgs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px auto;
+      flex-wrap: wrap;
+    }
+    .destination-imgs img {
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    form {
+      margin: 30px auto;
+      width: 60%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 My Travel Blog</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Destinations</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <p>Welcome to my travel blog! I share unforgettable journeys, tips, and stunning places I’ve visited across the globe.</p>
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Beach travel" width="600">
+</section>
+
+<h2 style="text-align:center;">Top 3 Travel Destinations</h2>
+
+<table>
+  <tr>
+    <th>Country</th>
+    <th>Best Time to Visit</th>
+    <th>Language</th>
+  </tr>
+  <tr>
+    <td>Japan</td>
+    <td>March - May</td>
+    <td>Japanese</td>
+  </tr>
+  <tr>
+    <td>Italy</td>
+    <td>April - June</td>
+    <td>Italian</td>
+  </tr>
+  <tr>
+    <td>Canada</td>
+    <td>June - August</td>
+    <td>English, French</td>
+  </tr>
+</table>
+
+<div class="destination-imgs">
+  <div>
+    <img src="https://images.unsplash.com/photo-1526481280691-015adb400610" alt="Japan Travel">
+    <p style="text-align:center;">Mount Fuji, Japan</p>
+  </div>
+  <div>
+    <img src="https://images.unsplash.com/photo-1583355701511-b7a7df82aebb" alt="Italy Travel">
+    <p style="text-align:center;">Venice, Italy</p>
+  </div>
+  <div>
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" alt="Canada Travel">
+    <p style="text-align:center;">Banff, Canada</p>
+  </div>
+</div>
+
+<blockquote style="text-align:center; margin: 20px; font-style: italic;">
+  "The world is a book, and those who do not travel read only one page." – Saint Augustine
+</blockquote>
+
+<div style="text-align:center;">
+  <video width="500" controls>
+    <source src="your-trip-video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<audio autoplay loop muted>
+  <source src="background-music.mp3" type="audio/mp3">
+</audio>
+
+<form>
+  <h3>Plan Your Next Trip</h3>
+  <label>Full Name: <input type="text" name="fullname"></label><br><br>
+  <label>Destination Interest:
+    <select name="destination">
+      <option>Japan</option>
+      <option>Italy</option>
+      <option>Canada</option>
+    </select>
+  </label><br><br>
+  <label>Type of Traveler:<br>
+    <input type="radio" name="traveler" value="Solo"> Solo<br>
+    <input type="radio" name="traveler" value="Family"> Family<br>
+    <input type="radio" name="traveler" value="Adventure"> Adventure<br>
+  </label><br>
+  <label>Email: <input type="email" name="email"></label><br><br>
+  <button type="submit">Submit</button>
+</form>
+
+<footer>
+  &copy; 2025 My Travel Blog. All rights reserved.
+</footer>
+
+</body>
+</html>

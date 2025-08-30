@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Medicines - MedTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="logo">💊 MedTrack</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="receive.html" class="active">Request Medicines</a>
+        </nav>
+    </header>
+
+
+    <!-- Receiver Section -->
+    <section class="form-section">
+        <h2>Available Medicines for Request</h2>
+        <p style="text-align:center; margin-bottom:20px;">Select the medicines you want to request.</p>
+
+
+        <form id="receiveForm">
+            <table id="receiveTable">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- List populated by JS -->
+                </tbody>
+            </table>
+            <br>
+            <label for="receiverName">Your Name / Organization:</label>
+            <input type="text" id="receiverName" required>
+
+
+            <label for="contactInfo">Contact Information:</label>
+            <input type="text" id="contactInfo" required>
+
+
+            <br>
+            <button type="submit" class="btn" style="width:100%;">Confirm Request</button>
+        </form>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedTrack | Made with ❤️ by Palak</p>
+    </footer>
+
+
+    <script src="receive.js"></script>
+</body>
+</html>

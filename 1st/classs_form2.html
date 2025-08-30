@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+
+    <style>
+        body{
+            font-family:Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .form-container{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        box-sizing: border-box;
+        }
+        button, a {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container" id="formContent">
+        <h2>Student Registration Form</h2>
+        <form>
+            <label>Name:</label>
+            <input type="text" name="name" required pattern="[A-Za-z\s]{3,}" title="Name must contain at least 3 letters">
+        
+            <label>Email:</label>
+            <input type="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Enter a valid email address">
+        
+            <label>Password:</label>
+            <input type="password" name="password" required pattern=".{6,}" title="Password must be at least 6 characters">
+        
+            <label>Phone Number:</label>
+            <input type="tel" name="phone" required pattern="[0-9]{10}" title="Enter 10 digit phone number">
+        
+            <label>Roll Number:</label>
+            <input type="text" name="rollno" required pattern="[A-Za-z0-9]{4,}" title="Roll number must be at least 4 characters">
+        
+            <button type="submit">Submit</button>
+            </form>
+            <br>
+            <a href="#" onclick="downloadPDF()">Download as PDF</a>
+    </div>
+    <script>
+        function downloadPDF() {
+          const element = document.getElementById("formContent");
+          html2pdf().from(element).save("student_form.pdf");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Expiry & Donation Tracker</title> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="logo">💊 MedTrack</div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="add_medicine.html">Add Medicine</a>
+            <a href="medicines.html">My Medicines</a>
+            <a href="donate.html">Donate</a>
+            <a href="receive.html">Request Medicines</a>
+            <a href="requests.html">View Requests</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Track, Donate & Request Medicines</h1>
+        <p>Never let your medicines go to waste. Track expiry dates, donate on time, or request medicines you need.</p>
+        <div style="margin-top:20px;">
+            <a href="add_medicine.html" class="btn">Add Medicine</a>
+            <a href="receive.html" class="btn" style="margin-left:10px;">Request Medicines</a>
+            <a href="requests.html" class="btn" style="margin-left:10px; background: #ff9800; color:white;">
+                View Requests
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>📅 Track Expiry</h3>
+            <p>Keep an eye on your medicines and get alerts before they expire.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🤝 Donate Easily</h3>
+            <p>Donate unused medicines to NGOs or needy people with a single click.</p>
+            <a href="donate.html" class="btn" style="margin-top:10px; display:inline-block;">Donate Now</a>
+        </div>
+        <div class="feature-card">
+            <h3>📥 Request Medicines</h3>
+            <p>Browse donated medicines and request what you need for free.</p>
+            <a href="receive.html" class="btn" style="margin-top:10px; display:inline-block;">Request Now</a>
+        </div>
+        <div class="feature-card">
+            <h3>📋 View Requests</h3>
+            <p>Donators can check the list of all medicine requests submitted by receivers.</p>
+            <a href="requests.html" class="btn" style="margin-top:10px; display:inline-block; background: #ff9800; color:white;">
+                View Requests
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedTrack | Made with ❤️ by Palak</p>
+        <button onclick="confirmReset()" class="reset-btn">
+            🗑️ Reset All Data
+        </button>
+    </footer>
+    
+    <script src="reset.js"></script>
+</body>
+</html>

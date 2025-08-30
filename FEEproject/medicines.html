@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f8f8f8;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .soon-expire {
+            background-color: #ffcccc;
+            color: #b30000;
+            font-weight: bold;
+        }
+        button.delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button.delete-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h1>Medicine List</h1>
+    <ul id="medicine-list"></ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const medicineList = document.getElementById("medicine-list");
+
+            function loadMedicines() {
+                medicineList.innerHTML = ""; // clear list before reloading
+                let medicines = JSON.parse(localStorage.getItem("medicines")) || [];
+
+                medicines.forEach((med, index) => {
+                    let listItem = document.createElement("li");
+
+                    // Expiry date calculation
+                    let expiryDate = new Date(med.expiry);
+                    let today = new Date();
+                    let timeDiff = expiryDate - today;
+                    let daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+                    let medText = `${med.name} - Exp: ${med.expiry}`;
+                    if (daysLeft <= 7 && daysLeft >= 0) {
+                        listItem.classList.add("soon-expire");
+                        medText += ` (⚠ Expiring in ${daysLeft} days)`;
+                    }
+
+                    let textSpan = document.createElement("span");
+                    textSpan.textContent = medText;
+
+                    // Delete button
+                    let deleteBtn = document.createElement("button");
+                    deleteBtn.textContent = "Delete";
+                    deleteBtn.classList.add("delete-btn");
+                    deleteBtn.addEventListener("click", function() {
+                        deleteMedicine(index, med);
+                    });
+
+                    listItem.appendChild(textSpan);
+                    listItem.appendChild(deleteBtn);
+                    medicineList.appendChild(listItem);
+                });
+            }
+
+            function deleteMedicine(index, medicine) {
+                let medicines = JSON.parse(localStorage.getItem("medicines")) || [];
+                
+                // Also remove from donated medicines if it exists there
+                let donatedMedicines = JSON.parse(localStorage.getItem("donatedMedicines")) || [];
+                donatedMedicines = donatedMedicines.filter(dm => 
+                    dm.name !== medicine.name || 
+                    dm.expiry !== medicine.expiry ||
+                    dm.quantity !== medicine.quantity
+                );
+                
+                medicines.splice(index, 1); // remove the selected medicine
+                
+                // Update both storages
+                localStorage.setItem("medicines", JSON.stringify(medicines));
+                localStorage.setItem("donatedMedicines", JSON.stringify(donatedMedicines));
+                
+                loadMedicines(); // reload list
+            }
+
+            loadMedicines();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Medicines - MedTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="logo">💊 MedTrack</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add_medicine.html">Add Medicine</a>
+            <a href="medicines.html">My Medicines</a>
+            <a href="donate.html" class="active">Donate</a>
+        </nav>
+    </header>
+
+
+    <!-- Donate Section -->
+    <section class="form-section">
+        <h2>Donate Medicines</h2>
+        <p style="text-align:center; margin-bottom:20px;">Select the medicines you wish to donate.</p>
+
+
+        <form id="donateForm">
+            <table id="donateTable">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Medicines will be listed dynamically -->
+                </tbody>
+            </table>
+            <br>
+            <label for="donationCenter">Select Donation Center:</label>
+            <select id="donationCenter" required>
+                <option value="">Choose an NGO / Pharmacy</option>
+                <option value="Helping Hands NGO">Helping Hands NGO</option>
+                <option value="Health4All Foundation">Health4All Foundation</option>
+                <option value="Local Community Pharmacy">Local Community Pharmacy</option>
+            </select>
+            <br><br>
+            <button type="submit" class="btn" style="width:100%;">Donate Selected</button>
+        </form>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedTrack | Made with ❤️ by Palak</p>
+    </footer>
+
+
+    <script src="donate.js"></script>
+</body>
+</html>
